@@ -1,6 +1,6 @@
 <idea-plugin>
     <id>dev.fandiidnaf.arbeditorintellij</id>
-    <name>ARB Editor</name>
+    <name>ARB Studio</name>
     <vendor email="fandigit7@gmail.com" url="https://github.com/fandiidnaf/arb-editor-intellij">fandiidnaf</vendor>
     <description><![CDATA[
         <p>ARB (Application Resource Bundle) editing, validation, and translation management for Flutter &amp; Dart projects in Android Studio and IntelliJ IDEA.</p>
@@ -61,7 +61,7 @@
                 parentId="tools"
                 instance="dev.fandiidnaf.arbeditorintellij.settings.ArbSettingsConfigurable"
                 id="dev.fandiidnaf.arbeditorintellij.settings"
-                displayName="ARB Editor"/>
+                displayName="ARB Studio"/>
 
         <fileEditorProvider
                 implementation="dev.fandiidnaf.arbeditorintellij.ui.ArbTableFileEditorProvider"/>
@@ -73,7 +73,7 @@
                 implementation="dev.fandiidnaf.arbeditorintellij.ui.L10nYamlEditorNotificationProvider"/>
 
         <notificationGroup
-                id="ARB Editor Notifications"
+                id="ARB Studio Notifications"
                 displayType="BALLOON"/>
 
         <json.jsonSchemaGotoDeclarationSuppressor

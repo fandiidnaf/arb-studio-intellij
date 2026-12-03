@@ -38,7 +38,7 @@ class ArbEditorNotificationProvider : EditorNotificationProvider, DumbAware {
         val sourceLabel = when (context.config.source) {
             ConfigSource.L10N_YAML -> "l10n.yaml"
             ConfigSource.FLUTTER_INTL_PUBSPEC -> "pubspec.yaml (flutter_intl)"
-            ConfigSource.MANUAL_SETTINGS -> "ARB Editor Settings"
+            ConfigSource.MANUAL_SETTINGS -> "ARB Studio Settings"
             ConfigSource.FALLBACK_DISCOVERY -> "auto-discovery"
         }
 

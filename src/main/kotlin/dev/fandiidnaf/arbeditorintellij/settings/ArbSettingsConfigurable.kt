@@ -8,7 +8,7 @@ import com.intellij.ui.dsl.builder.bindSelected
 import com.intellij.ui.dsl.builder.bindText
 import com.intellij.ui.dsl.builder.panel
 
-class ArbSettingsConfigurable(private val project: Project) : BoundConfigurable("ARB Editor") {
+class ArbSettingsConfigurable(private val project: Project) : BoundConfigurable("ARB Studio") {
 
     private val settings get() = ArbProjectSettings.getInstance(project)
 

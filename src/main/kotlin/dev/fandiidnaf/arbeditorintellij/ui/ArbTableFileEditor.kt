@@ -60,7 +60,7 @@ class ArbSplitEditor(
 ) : TextEditorWithPreview(
     textEditor,
     tableEditor,
-    "ARB Editor",
+    "ARB Studio",
     Layout.SHOW_EDITOR
 ) {
     override fun onLayoutChange(oldValue: Layout?, newValue: Layout?) {

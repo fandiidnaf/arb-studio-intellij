@@ -1,4 +1,4 @@
-# ARB Editor for IntelliJ IDEA & Android Studio
+# ARB Studio for IntelliJ IDEA & Android Studio
 
 A native Kotlin plugin for working with Flutter `.arb` (Application Resource Bundle) localization files, ICU MessageFormat messages, and `l10n.yaml` configuration.
 
@@ -25,7 +25,7 @@ Compatible with **Android Studio** and **IntelliJ IDEA** `2024.2+`.
 
 ## Project Configuration (`arb_editor.yaml`)
 
-ARB Editor reads `l10n.yaml` (and `pubspec.yaml` for `flutter_intl`) automatically. If your project uses a custom localization helper or CLI wrapper such as FVM, create an optional `arb_editor.yaml` next to `pubspec.yaml`:
+ARB Studio reads `l10n.yaml` (and `pubspec.yaml` for `flutter_intl`) automatically. If your project uses a custom localization helper or CLI wrapper such as FVM, create an optional `arb_editor.yaml` next to `pubspec.yaml`:
 
 ```yaml
 call_template: "context.l10n.{key}"
@@ -35,11 +35,11 @@ auto_run_gen_l10n: true
 add_stub_entries: false
 ```
 
-Project defaults can also be overridden under **Settings > Tools > ARB Editor**.
+Project defaults can also be overridden under **Settings > Tools > ARB Studio**.
 
 ## Installation
 
-- **JetBrains Marketplace**: Search for **ARB Editor** in **Settings > Plugins > Marketplace**.
+- **JetBrains Marketplace**: Search for **ARB Studio** in **Settings > Plugins > Marketplace**.
 - **Manual / GitHub Releases**: Download `arb-editor-intellij-1.0.0.zip` from [Releases](https://github.com/fandiidnaf/arb-editor-intellij/releases) and install via **Settings > Plugins > ⚙️ > Install Plugin from Disk...**.
 
 ## Development

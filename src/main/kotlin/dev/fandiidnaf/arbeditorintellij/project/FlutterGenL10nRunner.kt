@@ -129,8 +129,8 @@ object FlutterGenL10nRunner {
     private fun notify(project: Project, message: String, type: NotificationType) {
         ApplicationManager.getApplication().invokeLater {
             if (project.isDisposed) return@invokeLater
-            val group = NotificationGroupManager.getInstance().getNotificationGroup("ARB Editor Notifications")
-            group?.createNotification("ARB Editor", message, type)?.notify(project)
+            val group = NotificationGroupManager.getInstance().getNotificationGroup("ARB Studio Notifications")
+            group?.createNotification("ARB Studio", message, type)?.notify(project)
         }
     }
 }

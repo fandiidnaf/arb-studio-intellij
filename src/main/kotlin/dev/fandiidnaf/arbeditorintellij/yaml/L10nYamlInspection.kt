@@ -28,7 +28,7 @@ class L10nYamlInspection : LocalInspectionTool() {
                         val keyElem = kv.key ?: kv
                         holder.registerProblem(
                             keyElem,
-                            "Unknown l10n.yaml option '$key'. flutter gen-l10n rejects unknown keys (put custom ARB Editor settings in arb_editor.yaml).",
+                            "Unknown l10n.yaml option '$key'. flutter gen-l10n rejects unknown keys (put custom ARB Studio settings in arb_editor.yaml).",
                             ProblemHighlightType.WARNING
                         )
                     }

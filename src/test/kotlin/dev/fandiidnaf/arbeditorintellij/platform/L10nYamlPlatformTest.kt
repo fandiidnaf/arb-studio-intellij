@@ -42,7 +42,7 @@ class L10nYamlPlatformTest : BasePlatformTestCase() {
             """
             arb-dir: lib/l10n
             template-arb-file: app_en.arb
-            <warning descr="Unknown l10n.yaml option 'custom_plugin_key'. flutter gen-l10n rejects unknown keys (put custom ARB Editor settings in arb_editor.yaml).">custom_plugin_key</warning>: foo
+            <warning descr="Unknown l10n.yaml option 'custom_plugin_key'. flutter gen-l10n rejects unknown keys (put custom ARB Studio settings in arb_editor.yaml).">custom_plugin_key</warning>: foo
             """.trimIndent()
         )
         myFixture.configureFromExistingVirtualFile(l10nFile.virtualFile)

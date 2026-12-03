@@ -36,7 +36,7 @@ kotlin {
 intellijPlatform {
     pluginConfiguration {
         id = "dev.fandiidnaf.arbeditorintellij"
-        name = "ARB Editor"
+        name = "ARB Studio"
         version = project.version.toString()
 
         ideaVersion {

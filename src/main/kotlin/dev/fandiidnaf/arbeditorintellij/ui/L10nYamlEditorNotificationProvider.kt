@@ -34,7 +34,7 @@ class L10nYamlEditorNotificationProvider : EditorNotificationProvider, DumbAware
             val tplInfo = context.templateFile?.name ?: "${context.config.templateArbFile} (not found)"
             "Flutter L10n Config • Primary template: $tplInfo • Class: ${context.config.outputClass} • nullable-getter: ${context.config.nullableGetter}"
         } else {
-            "ARB Editor Overrides • Call: ${context.effectiveCallTemplate} • Command: ${context.effectiveGenL10nCommand}"
+            "ARB Studio Overrides • Call: ${context.effectiveCallTemplate} • Command: ${context.effectiveGenL10nCommand}"
         }
 
         return Function { fileEditor ->

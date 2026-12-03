@@ -199,7 +199,7 @@ class SuppressArbWarningQuickFix(
     private val code: ArbDiagnosticCode
 ) : LocalQuickFix {
 
-    override fun getFamilyName(): String = "Suppress '${code.name}' in ARB Editor settings"
+    override fun getFamilyName(): String = "Suppress '${code.name}' in ARB Studio settings"
 
     override fun applyFix(project: Project, descriptor: ProblemDescriptor) {
         ArbProjectSettings.getInstance(project).suppressCode(code)

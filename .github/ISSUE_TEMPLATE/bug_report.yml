@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a problem or unexpected behavior in ARB Editor
+description: Report a problem or unexpected behavior in ARB Studio
 title: "[Bug]: "
 labels: [ "bug" ]
 body:
@@ -33,7 +33,7 @@ body:
     id: environment
     attributes:
       label: IDE, OS, and Plugin version
-      placeholder: "Android Studio 2024.3 / macOS / ARB Editor 1.0.0"
+      placeholder: "Android Studio 2024.3 / macOS / ARB Studio 1.0.0"
     validations:
       required: true
 

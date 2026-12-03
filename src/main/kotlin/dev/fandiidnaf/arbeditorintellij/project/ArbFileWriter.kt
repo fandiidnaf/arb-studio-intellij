@@ -249,7 +249,7 @@ object ArbFileWriter {
                 yamlVf = packageRoot.createChildData(ArbFileWriter::class.java, "arb_editor.yaml")
             }
             val lines = buildList {
-                add("# ARB Editor project configuration (safe to commit to Git)")
+                add("# ARB Studio project configuration (safe to commit to Git)")
                 if (callTemplate.isNotBlank()) {
                     add("call_template: ${quoteYamlValue(callTemplate.trim())}")
                 }
