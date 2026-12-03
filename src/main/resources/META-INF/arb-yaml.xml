@@ -1,0 +1,20 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <completion.contributor
+                language="yaml"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.yaml.L10nYamlCompletionContributor"/>
+
+        <lang.documentationProvider
+                language="yaml"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.yaml.L10nYamlDocumentationProvider"
+                order="first"/>
+
+        <localInspection
+                language="yaml"
+                displayName="Flutter l10n.yaml validation"
+                groupName="ARB"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.yaml.L10nYamlInspection"/>
+    </extensions>
+</idea-plugin>

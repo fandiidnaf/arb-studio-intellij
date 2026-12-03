@@ -1,0 +1,16 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <intentionAction>
+            <language>Dart</language>
+            <className>dev.fandiidnaf.arbeditorintellij.dart.ExtractDartStringToArbIntention</className>
+            <category>ARB</category>
+        </intentionAction>
+
+        <gotoDeclarationHandler
+                implementation="dev.fandiidnaf.arbeditorintellij.dart.DartToArbGotoDeclarationHandler"/>
+
+        <codeInsight.lineMarkerProvider
+                language="JSON"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.dart.ArbToDartLineMarkerProvider"/>
+    </extensions>
+</idea-plugin>
