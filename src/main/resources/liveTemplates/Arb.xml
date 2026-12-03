@@ -1,0 +1,65 @@
+<templateSet group="ARB">
+    <template name="arb-msg"
+              value="&quot;$KEY$&quot;: &quot;$VALUE$&quot;,&#10;&quot;@$KEY$&quot;: {&#10;  &quot;description&quot;: &quot;$DESCRIPTION$&quot;&#10;}$END$"
+              description="Insert an ARB message key with @metadata description"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="KEY" expression="" defaultValue="&quot;myKey&quot;" alwaysStopAt="true"/>
+        <variable name="VALUE" expression="" defaultValue="&quot;Hello&quot;" alwaysStopAt="true"/>
+        <variable name="DESCRIPTION" expression="" defaultValue="&quot;Description for translator&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="ARB" value="true"/>
+        </context>
+    </template>
+
+    <template name="arb-arg"
+              value="&quot;$KEY$&quot;: &quot;$PREFIX$ {$ARG$}&quot;,&#10;&quot;@$KEY$&quot;: {&#10;  &quot;description&quot;: &quot;$DESCRIPTION$&quot;,&#10;  &quot;placeholders&quot;: {&#10;    &quot;$ARG$&quot;: {&#10;      &quot;type&quot;: &quot;$TYPE$&quot;,&#10;      &quot;example&quot;: &quot;$EXAMPLE$&quot;&#10;    }&#10;  }&#10;}$END$"
+              description="Insert an ARB message with a placeholder argument"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="KEY" expression="" defaultValue="&quot;greeting&quot;" alwaysStopAt="true"/>
+        <variable name="PREFIX" expression="" defaultValue="&quot;Hello&quot;" alwaysStopAt="true"/>
+        <variable name="ARG" expression="" defaultValue="&quot;name&quot;" alwaysStopAt="true"/>
+        <variable name="DESCRIPTION" expression="" defaultValue="&quot;Greeting message&quot;" alwaysStopAt="true"/>
+        <variable name="TYPE" expression="" defaultValue="&quot;String&quot;" alwaysStopAt="true"/>
+        <variable name="EXAMPLE" expression="" defaultValue="&quot;value&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="ARB" value="true"/>
+        </context>
+    </template>
+
+    <template name="arb-plural"
+              value="&quot;$KEY$&quot;: &quot;{$ARG$, plural, =0{$ZERO$} =1{$ONE$} =2{$TWO$} other{{$ARG$} $OTHER$}}&quot;,&#10;&quot;@$KEY$&quot;: {&#10;  &quot;description&quot;: &quot;$DESCRIPTION$&quot;,&#10;  &quot;placeholders&quot;: {&#10;    &quot;$ARG$&quot;: {&#10;      &quot;type&quot;: &quot;int&quot;,&#10;      &quot;format&quot;: &quot;compact&quot;&#10;    }&#10;  }&#10;}$END$"
+              description="Insert a generic ICU plural ARB message with Tab stops"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="KEY" expression="" defaultValue="&quot;itemCount&quot;" alwaysStopAt="true"/>
+        <variable name="ARG" expression="" defaultValue="&quot;count&quot;" alwaysStopAt="true"/>
+        <variable name="ZERO" expression="" defaultValue="&quot;none&quot;" alwaysStopAt="true"/>
+        <variable name="ONE" expression="" defaultValue="&quot;one&quot;" alwaysStopAt="true"/>
+        <variable name="TWO" expression="" defaultValue="&quot;two&quot;" alwaysStopAt="true"/>
+        <variable name="OTHER" expression="" defaultValue="&quot;items&quot;" alwaysStopAt="true"/>
+        <variable name="DESCRIPTION" expression="" defaultValue="&quot;Count message&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="ARB" value="true"/>
+        </context>
+    </template>
+
+    <template name="arb-select"
+              value="&quot;$KEY$&quot;: &quot;{$ARG$, select, $X0${$VAL0$} $X1${$VAL1$} other{$OTHER$}}&quot;,&#10;&quot;@$KEY$&quot;: {&#10;  &quot;description&quot;: &quot;$DESCRIPTION$&quot;,&#10;  &quot;placeholders&quot;: {&#10;    &quot;$ARG$&quot;: {&#10;      &quot;type&quot;: &quot;String&quot;&#10;    }&#10;  }&#10;}$END$"
+              description="Insert a generic ICU select ARB message with Tab stops"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="KEY" expression="" defaultValue="&quot;statusLabel&quot;" alwaysStopAt="true"/>
+        <variable name="ARG" expression="" defaultValue="&quot;arg&quot;" alwaysStopAt="true"/>
+        <variable name="X0" expression="" defaultValue="&quot;x0&quot;" alwaysStopAt="true"/>
+        <variable name="VAL0" expression="" defaultValue="&quot;value0&quot;" alwaysStopAt="true"/>
+        <variable name="X1" expression="" defaultValue="&quot;x1&quot;" alwaysStopAt="true"/>
+        <variable name="VAL1" expression="" defaultValue="&quot;value1&quot;" alwaysStopAt="true"/>
+        <variable name="OTHER" expression="" defaultValue="&quot;otherValue&quot;" alwaysStopAt="true"/>
+        <variable name="DESCRIPTION" expression="" defaultValue="&quot;Select message&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="ARB" value="true"/>
+        </context>
+    </template>
+</templateSet>
