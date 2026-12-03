@@ -6,9 +6,14 @@ Compatible with **Android Studio** and **IntelliJ IDEA** `2024.2+`.
 
 ## Screenshots
 
-| Visual Table Editor | Extract String to ARB | ICU Docs & Validation |
-| :---: | :---: | :---: |
-| ![Visual Table Editor](docs/screenshots/table-editor.png) | ![Extract String to ARB](docs/screenshots/extract-string.png) | ![ICU Docs & Validation](docs/screenshots/icu-docs.png) |
+### Visual Table Editor (`Text | Split | Table`)
+![Visual Table Editor](docs/screenshots/table-editor.png)
+
+### Extract String to ARB
+![Extract String to ARB](docs/screenshots/extract-string.png)
+
+### ICU Autocomplete & Quick Documentation
+![ICU Docs & Validation](docs/screenshots/icu-docs.png)
 
 ## What It Does
 
