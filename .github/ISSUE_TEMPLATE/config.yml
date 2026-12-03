@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation & Configuration
+    url: https://github.com/fandiidnaf/arb-editor-intellij#readme
+    about: Check README for l10n.yaml and arb_editor.yaml options.
