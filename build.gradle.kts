@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.fandiidnaf.arbeditorintellij"
-version = "0.1.0"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -42,6 +42,13 @@ intellijPlatform {
         ideaVersion {
             sinceBuild = "242"
             untilBuild = provider { null }
+        }
+    }
+
+    pluginVerification {
+        ides {
+            // Verify against the cached target IDE (2024.2.4) locally and in CI without downloading ~10 GB of extra IDE builds.
+            current()
         }
     }
 }

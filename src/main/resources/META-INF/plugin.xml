@@ -1,16 +1,26 @@
 <idea-plugin>
     <id>dev.fandiidnaf.arbeditorintellij</id>
     <name>ARB Editor</name>
-    <vendor>fandiidnaf</vendor>
+    <vendor email="fandigit7@gmail.com" url="https://github.com/fandiidnaf/arb-editor-intellij">fandiidnaf</vendor>
     <description><![CDATA[
-        Native ARB (Application Resource Bundle) support for Flutter and Dart projects in Android Studio and IntelliJ IDEA.
+        <p>ARB (Application Resource Bundle) editing, validation, and translation management for Flutter &amp; Dart projects in Android Studio and IntelliJ IDEA.</p>
         <ul>
-            <li>ICU MessageFormat validation &amp; inline syntax highlighting (placeholders, plural, select, selectordinal)</li>
-            <li>ARB @metadata consistency checks &amp; one-click quick-fixes</li>
-            <li>Cross-file missing/extra key diagnostics against template ARB (l10n.yaml &amp; Flutter Intl)</li>
-            <li>Code completion &amp; live templates for ARB entries and ICU patterns</li>
+            <li><b>Visual Table Editor &amp; Split View:</b> Edit all locales side-by-side, filter missing or broken keys, manage placeholders, sync locales, and import/export CSV.</li>
+            <li><b>ICU MessageFormat Validation &amp; Quick-Fixes:</b> Live checks for placeholders, <code>plural</code>, <code>select</code>, <code>selectordinal</code>, <code>format</code>/<code>optionalParameters</code> compatibility, and cross-file locale diffs.</li>
+            <li><b>Extract String to ARB:</b> Extract Dart strings (including interpolations) into <code>.arb</code>, insert alphabetical imports, respect <code>nullable-getter</code> or custom accessors via <code>arb_editor.yaml</code>, and run generation commands like <code>flutter gen-l10n</code> or <code>fvm flutter gen-l10n</code>.</li>
+            <li><b>Smart Completion &amp; Documentation:</b> Context-aware autocomplete and quick docs for ARB metadata, ICU patterns, <code>l10n.yaml</code>, and <code>arb_editor.yaml</code>.</li>
+            <li><b>Dart Navigation:</b> Cmd+Click between Dart calls and ARB keys plus Find Usages gutter icons.</li>
         </ul>
     ]]></description>
+    <change-notes><![CDATA[
+        <h3>1.0.0</h3>
+        <ul>
+            <li>Initial public release with ARB/ICU validation, quick-fixes, autocomplete, and live templates.</li>
+            <li>Split Visual Table Editor with multi-locale sync and CSV import/export.</li>
+            <li>Dart Extract String to ARB with real-time key validation, custom accessors, alphabetical imports, and configurable <code>gen-l10n</code> command runner.</li>
+            <li>Full <code>l10n.yaml</code> and <code>arb_editor.yaml</code> tooling with completion, docs, and inspections.</li>
+        </ul>
+    ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.json</depends>
