@@ -2,4 +2,4 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "arb-editor-intellij"
+rootProject.name = "arb-studio-intellij"

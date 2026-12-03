@@ -40,14 +40,14 @@ Project defaults can also be overridden under **Settings > Tools > ARB Studio**.
 ## Installation
 
 - **JetBrains Marketplace**: Search for **ARB Studio** in **Settings > Plugins > Marketplace**.
-- **Manual / GitHub Releases**: Download `arb-editor-intellij-1.0.0.zip` from [Releases](https://github.com/fandiidnaf/arb-editor-intellij/releases) and install via **Settings > Plugins > ⚙️ > Install Plugin from Disk...**.
+- **Manual / GitHub Releases**: Download `arb-studio-intellij-1.0.0.zip` from [Releases](https://github.com/fandiidnaf/arb-studio-intellij/releases) and install via **Settings > Plugins > ⚙️ > Install Plugin from Disk...**.
 
 ## Development
 
 ```bash
 ./gradlew test          # Run unit & platform tests
 ./gradlew verifyPlugin  # Check JetBrains Marketplace API compatibility
-./gradlew buildPlugin   # Build build/distributions/arb-editor-intellij-1.0.0.zip
+./gradlew buildPlugin   # Build build/distributions/arb-studio-intellij-1.0.0.zip
 ```
 
 ## License

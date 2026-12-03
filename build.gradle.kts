@@ -11,6 +11,7 @@ group = "dev.fandiidnaf.arbeditorintellij"
 version = "1.0.0"
 
 repositories {
+    maven("https://cache-redirector.jetbrains.com/maven-central")
     mavenCentral()
     intellijPlatform {
         defaultRepositories()
@@ -23,6 +24,7 @@ dependencies {
         bundledModule("com.intellij.modules.json")
         bundledPlugin("org.jetbrains.plugins.yaml")
         compatiblePlugin("Dart")
+        pluginVerifier("1.411")
         testFramework(TestFrameworkType.Platform)
     }
 

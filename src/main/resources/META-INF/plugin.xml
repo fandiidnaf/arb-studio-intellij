@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>dev.fandiidnaf.arbeditorintellij</id>
     <name>ARB Studio</name>
-    <vendor email="fandigit7@gmail.com" url="https://github.com/fandiidnaf/arb-editor-intellij">fandiidnaf</vendor>
+    <vendor email="fandigit7@gmail.com" url="https://github.com/fandiidnaf/arb-studio-intellij">fandiidnaf</vendor>
     <description><![CDATA[
         <p>ARB (Application Resource Bundle) editing, validation, and translation management for Flutter &amp; Dart projects in Android Studio and IntelliJ IDEA.</p>
         <ul>
