@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Application Resource Bundle (ARB)",
+  "description": "Schema for Flutter / Dart .arb localization files",
+  "type": "object",
+  "properties": {
+    "@@locale": {
+      "type": "string",
+      "description": "The locale identifier for this ARB file (e.g., en, en_US, id)."
+    },
+    "@@last_modified": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of the last modification."
+    },
+    "@@author": {
+      "type": "string",
+      "description": "Author of the ARB resource file."
+    },
+    "@@context": {
+      "type": "string",
+      "description": "Context describing the usage scope of this ARB file."
+    }
+  },
+  "patternProperties": {
+    "^@@x-": {
+      "description": "Custom global extension attribute."
+    },
+    "^@[^@].*$": {
+      "type": "object",
+      "description": "Resource metadata for the corresponding ARB message key.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of this translation message for translators."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "image", "css", "other"],
+          "description": "Resource type (usually 'text')."
+        },
+        "context": {
+          "type": "string",
+          "description": "Usage context for translators."
+        },
+        "placeholders": {
+          "type": "object",
+          "description": "Placeholder parameter definitions used in the message.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Dart type for placeholder (e.g., String, int, double, num, DateTime)."
+              },
+              "format": {
+                "type": "string",
+                "description": "ICU / NumberFormat / DateFormat pattern (e.g., compact, currency, yMd)."
+              },
+              "example": {
+                "type": "string",
+                "description": "Example value for documentation and translators."
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of this placeholder."
+              },
+              "optionalParameters": {
+                "type": "object",
+                "description": "Optional NumberFormat arguments (decimalDigits, symbol, name, customPattern, locale) passed into generated Dart code.",
+                "additionalProperties": true
+              },
+              "isCustomDateFormat": {
+                "type": "string",
+                "enum": ["true", "false"]
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "^[^@].*$": {
+      "type": "string",
+      "description": "Localized ICU MessageFormat text."
+    }
+  },
+  "additionalProperties": false
+}

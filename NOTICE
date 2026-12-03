@@ -1,0 +1,7 @@
+ARB Editor for IntelliJ / Android Studio
+Copyright 2026 fandiidnaf
+
+This project is a native Kotlin plugin for JetBrains IntelliJ Platform / Android Studio.
+Diagnostic rules, snippet concepts, and ARB validation behaviors are inspired by and adapted from:
+  google/arb-editor (https://github.com/google/arb-editor)
+  Copyright Google LLC, licensed under the Apache License, Version 2.0.

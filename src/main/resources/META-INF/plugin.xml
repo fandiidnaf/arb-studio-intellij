@@ -1,0 +1,86 @@
+<idea-plugin>
+    <id>dev.fandiidnaf.arbeditorintellij</id>
+    <name>ARB Editor</name>
+    <vendor>fandiidnaf</vendor>
+    <description><![CDATA[
+        Native ARB (Application Resource Bundle) support for Flutter and Dart projects in Android Studio and IntelliJ IDEA.
+        <ul>
+            <li>ICU MessageFormat validation &amp; inline syntax highlighting (placeholders, plural, select, selectordinal)</li>
+            <li>ARB @metadata consistency checks &amp; one-click quick-fixes</li>
+            <li>Cross-file missing/extra key diagnostics against template ARB (l10n.yaml &amp; Flutter Intl)</li>
+            <li>Code completion &amp; live templates for ARB entries and ICU patterns</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.json</depends>
+    <depends optional="true" config-file="arb-dart.xml">Dart</depends>
+    <depends optional="true" config-file="arb-yaml.xml">org.jetbrains.plugins.yaml</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="ARB"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.lang.ArbFileType"
+                fieldName="INSTANCE"
+                extensions="arb"/>
+
+        <annotator
+                language="JSON"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.inspection.ArbAnnotator"/>
+
+        <localInspection
+                language="JSON"
+                displayName="ARB and ICU MessageFormat validation"
+                groupName="ARB"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.inspection.ArbInspection"/>
+
+        <completion.contributor
+                language="JSON"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.completion.ArbCompletionContributor"/>
+
+        <defaultLiveTemplates
+                file="liveTemplates/Arb"/>
+
+        <liveTemplateContext
+                contextId="ARB"
+                implementation="dev.fandiidnaf.arbeditorintellij.completion.ArbTemplateContextType"/>
+
+        <projectConfigurable
+                parentId="tools"
+                instance="dev.fandiidnaf.arbeditorintellij.settings.ArbSettingsConfigurable"
+                id="dev.fandiidnaf.arbeditorintellij.settings"
+                displayName="ARB Editor"/>
+
+        <fileEditorProvider
+                implementation="dev.fandiidnaf.arbeditorintellij.ui.ArbTableFileEditorProvider"/>
+
+        <editorNotificationProvider
+                implementation="dev.fandiidnaf.arbeditorintellij.ui.ArbEditorNotificationProvider"/>
+
+        <editorNotificationProvider
+                implementation="dev.fandiidnaf.arbeditorintellij.ui.L10nYamlEditorNotificationProvider"/>
+
+        <notificationGroup
+                id="ARB Editor Notifications"
+                displayType="BALLOON"/>
+
+        <json.jsonSchemaGotoDeclarationSuppressor
+                implementation="dev.fandiidnaf.arbeditorintellij.schema.ArbJsonSchemaGotoDeclarationSuppressor"/>
+
+        <gotoDeclarationHandler
+                implementation="dev.fandiidnaf.arbeditorintellij.lang.ArbKeyGotoDeclarationHandler"
+                order="first"/>
+
+        <lang.documentationProvider
+                language="JSON"
+                implementationClass="dev.fandiidnaf.arbeditorintellij.documentation.ArbDocumentationProvider"
+                order="first"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="JavaScript.JsonSchema">
+        <ProviderFactory
+                implementation="dev.fandiidnaf.arbeditorintellij.schema.ArbJsonSchemaProviderFactory"/>
+    </extensions>
+</idea-plugin>
