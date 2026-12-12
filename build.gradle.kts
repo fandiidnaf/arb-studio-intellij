@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.fandiidnaf.arbeditorintellij"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     maven("https://cache-redirector.jetbrains.com/maven-central")
@@ -52,6 +52,11 @@ intellijPlatform {
             // Verify against the cached target IDE (2024.2.4) locally and in CI without downloading ~10 GB of extra IDE builds.
             current()
         }
+    }
+
+    publishing {
+        token = providers.environmentVariable("JETBRAINS_MARKETPLACE_TOKEN")
+            .orElse(providers.environmentVariable("PUBLISH_TOKEN"))
     }
 }
 

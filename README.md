@@ -17,7 +17,7 @@ Compatible with **Android Studio** and **IntelliJ IDEA** `2024.2+`.
 
 ## What It Does
 
-- **Visual Table Editor (`Text | Split | Table`)**: Edit translations across all locales side-by-side, filter missing or broken keys, manage placeholders, sync keys from your primary template, and import/export CSV.
+- **Visual Table Editor (`Text | Split | Table`)**: Edit translations across all locales side-by-side with immediate disk auto-save (supporting Undo/Redo), filter missing or broken keys, manage placeholders, sync keys from your primary template, and import/export CSV.
 - **ICU Validation & Quick-Fixes**: Checks placeholders, `plural`, `select`, `selectordinal`, and `format`/`optionalParameters` rules on your `template-arb-file`, with one-click fixes for missing metadata and locale keys.
 - **Extract String to ARB**: Convert Dart strings and `$interpolations` from Flutter code directly into ARB entries with real-time duplicate/identifier validation, alphabetical auto-import, and background generation (`flutter gen-l10n`, `fvm flutter gen-l10n`, etc.).
 - **Smart Completion & Quick Docs**: Autocomplete and inline documentation for `@metadata`, Dart types/formats, ICU patterns (`arb-plural`, `arb-select`), `l10n.yaml`, and `arb_editor.yaml`.
@@ -40,14 +40,14 @@ Project defaults can also be overridden under **Settings > Tools > ARB Studio**.
 ## Installation
 
 - **JetBrains Marketplace**: Search for **ARB Studio** in **Settings > Plugins > Marketplace**.
-- **Manual / GitHub Releases**: Download `arb-studio-intellij-1.0.0.zip` from [Releases](https://github.com/fandiidnaf/arb-studio-intellij/releases) and install via **Settings > Plugins > ⚙️ > Install Plugin from Disk...**.
+- **Manual / GitHub Releases**: Download `arb-studio-intellij-1.0.1.zip` from [Releases](https://github.com/fandiidnaf/arb-studio-intellij/releases) and install via **Settings > Plugins > ⚙️ > Install Plugin from Disk...**.
 
 ## Development
 
 ```bash
 ./gradlew test          # Run unit & platform tests
 ./gradlew verifyPlugin  # Check JetBrains Marketplace API compatibility
-./gradlew buildPlugin   # Build build/distributions/arb-studio-intellij-1.0.0.zip
+./gradlew buildPlugin   # Build build/distributions/arb-studio-intellij-1.0.1.zip
 ```
 
 ## License

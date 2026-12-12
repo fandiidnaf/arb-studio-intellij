@@ -13,6 +13,11 @@
         </ul>
     ]]></description>
     <change-notes><![CDATA[
+        <h3>1.0.1</h3>
+        <ul>
+            <li><b>Immediate Disk Persistence in Table &amp; Split View:</b> Adding, editing, renaming, deleting keys, editing placeholder metadata, syncing missing keys, and importing CSV now immediately save modified <code>.arb</code> files to disk while preserving Undo/Redo.</li>
+            <li><b>Table Selection &amp; Sync Reliability:</b> Commits active inline cell edits before toolbar actions, keeps the selected key highlighted across reloads, and syncs uncommitted text-pane edits when reloading Split/Table view.</li>
+        </ul>
         <h3>1.0.0</h3>
         <ul>
             <li>Initial public release with ARB/ICU validation, quick-fixes, autocomplete, and live templates.</li>
