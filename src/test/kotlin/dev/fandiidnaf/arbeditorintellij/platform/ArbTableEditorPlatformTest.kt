@@ -1,7 +1,10 @@
 package dev.fandiidnaf.arbeditorintellij.platform
 
+import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.TextEditorWithPreview
 import com.intellij.openapi.util.Disposer
+import com.intellij.openapi.vfs.VfsUtil
+import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.testFramework.PlatformTestUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import dev.fandiidnaf.arbeditorintellij.core.ArbCsvImportRow
@@ -85,6 +88,8 @@ class ArbTableEditorPlatformTest : BasePlatformTestCase() {
         assertTrue(enFile.text.contains("\"bye\""))
         assertTrue(idFile.text.contains("\"bye\""))
         assertTrue(idFile.text.contains("\"Hello World\""))
+        assertPersisted(enFile.virtualFile, "\"Hello World\"", "\"Main greeting\"", "\"bye\"")
+        assertPersisted(idFile.virtualFile, "\"Hello World\"", "\"bye\"")
     }
 
     fun testPhase5LocaleCreationRenameDeletePlaceholdersL10nAndCsvImport() {
@@ -124,6 +129,7 @@ class ArbTableEditorPlatformTest : BasePlatformTestCase() {
         )
         assertTrue(idFile.text.contains("\"@greet\""))
         assertTrue(idFile.text.contains("\"Budi\""))
+        assertPersisted(idFile.virtualFile, "\"@greet\"", "\"Budi\"")
 
         // 2. Rename & delete across all locales
         val allFiles = listOf(idFile.virtualFile, enFile.virtualFile)
@@ -131,6 +137,8 @@ class ArbTableEditorPlatformTest : BasePlatformTestCase() {
         assertTrue(idFile.text.contains("\"welcomeUser\""))
         assertTrue(idFile.text.contains("\"@welcomeUser\""))
         assertTrue(enFile.text.contains("\"welcomeUser\""))
+        assertPersisted(idFile.virtualFile, "\"welcomeUser\"", "\"@welcomeUser\"")
+        assertPersisted(enFile.virtualFile, "\"welcomeUser\"")
 
         // 3. Create new locale file
         val jaVf = ArbFileWriter.createLocaleFile(
@@ -142,7 +150,7 @@ class ArbTableEditorPlatformTest : BasePlatformTestCase() {
             copyKeysFromTemplate = true
         )
         assertNotNull(jaVf)
-        val jaText = com.intellij.openapi.vfs.VfsUtil.loadText(jaVf!!)
+        val jaText = VfsUtil.loadText(jaVf!!)
         assertTrue(jaText.contains("\"@@locale\": \"ja\""))
         assertTrue(jaText.contains("\"welcomeUser\""))
 
@@ -162,11 +170,16 @@ class ArbTableEditorPlatformTest : BasePlatformTestCase() {
         assertEquals(1, updatedCells)
         assertTrue(enFile.text.contains("\"Hi {name}\""))
         assertTrue(idFile.text.contains("\"Updated greeting\""))
+        assertPersisted(enFile.virtualFile, "\"Hi {name}\"")
+        assertPersisted(idFile.virtualFile, "\"Updated greeting\"")
 
         // 5. Delete key across locales
         ArbFileWriter.deleteKeyAcrossFiles(project, listOf(idFile.virtualFile, enFile.virtualFile, jaVf), "welcomeUser")
         assertFalse(idFile.text.contains("\"welcomeUser\""))
         assertFalse(enFile.text.contains("\"welcomeUser\""))
+        assertPersistedAbsent(idFile.virtualFile, "\"welcomeUser\"", "\"@welcomeUser\"")
+        assertPersistedAbsent(enFile.virtualFile, "\"welcomeUser\"")
+        assertPersistedAbsent(jaVf, "\"welcomeUser\"")
 
         // 6. Save l10n.yaml
         ArbFileWriter.saveL10nYaml(
@@ -177,9 +190,33 @@ class ArbTableEditorPlatformTest : BasePlatformTestCase() {
             outputClass = "AppLoc",
             useEscaping = true
         )
-        val parsedYaml = L10nConfigParser.parseL10nYaml(com.intellij.openapi.vfs.VfsUtil.loadText(yamlFile.virtualFile))
+        val parsedYaml = L10nConfigParser.parseL10nYaml(VfsUtil.loadText(yamlFile.virtualFile))
         assertEquals("app_en.arb", parsedYaml.templateArbFile)
         assertEquals("AppLoc", parsedYaml.outputClass)
         assertTrue(parsedYaml.useEscaping)
+    }
+
+    private fun assertPersisted(file: VirtualFile, vararg expectedSnippets: String) {
+        val fdm = FileDocumentManager.getInstance()
+        val doc = fdm.getCachedDocument(file)
+        if (doc != null) {
+            assertFalse("Document ${file.name} should not remain unsaved", fdm.isDocumentUnsaved(doc))
+        }
+        val diskText = VfsUtil.loadText(file)
+        for (snippet in expectedSnippets) {
+            assertTrue("Expected $snippet in persisted ${file.name}", diskText.contains(snippet))
+        }
+    }
+
+    private fun assertPersistedAbsent(file: VirtualFile, vararg unexpectedSnippets: String) {
+        val fdm = FileDocumentManager.getInstance()
+        val doc = fdm.getCachedDocument(file)
+        if (doc != null) {
+            assertFalse("Document ${file.name} should not remain unsaved", fdm.isDocumentUnsaved(doc))
+        }
+        val diskText = VfsUtil.loadText(file)
+        for (snippet in unexpectedSnippets) {
+            assertFalse("Did not expect $snippet in persisted ${file.name}", diskText.contains(snippet))
+        }
     }
 }

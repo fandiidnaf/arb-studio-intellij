@@ -17,6 +17,7 @@ import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.VirtualFileManager
 import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
+import com.intellij.psi.PsiDocumentManager
 import com.intellij.psi.PsiManager
 import com.intellij.ui.DocumentAdapter
 import com.intellij.ui.JBColor
@@ -166,8 +167,10 @@ class ArbTablePanel(
 
     fun reload() {
         if (project.isDisposed || !anchorFile.isValid) return
+        val previouslySelectedKey = selectedRow()?.key
         isReloading = true
         try {
+            PsiDocumentManager.getInstance(project).commitAllDocuments()
             val service = ArbProjectService.getInstance(project)
             val context = service.resolveContextFor(anchorFile)
             resolvedContext = context
@@ -192,6 +195,12 @@ class ArbTablePanel(
             allRows = ArbTableModelBuilder.buildRows(snapshots, options)
             applyFilter()
             tableModel.fireTableStructureChanged()
+            if (previouslySelectedKey != null) {
+                val restoredIdx = visibleRows.indexOfFirst { it.key == previouslySelectedKey }
+                if (restoredIdx >= 0) {
+                    table.setRowSelectionInterval(restoredIdx, restoredIdx)
+                }
+            }
             updateSelectionButtons()
         } finally {
             isReloading = false
@@ -213,6 +222,12 @@ class ArbTablePanel(
         updateSelectionButtons()
     }
 
+    private fun commitActiveCellEdit() {
+        if (table.isEditing) {
+            table.cellEditor?.stopCellEditing()
+        }
+    }
+
     private fun selectedRow(): ArbTableRow? = visibleRows.getOrNull(table.selectedRow)
 
     private fun readTemplateKeys(tpl: VirtualFile?): Set<String> {
@@ -222,6 +237,7 @@ class ArbTablePanel(
     }
 
     private fun openAddKeyDialog() {
+        commitActiveCellEdit()
         val tpl = templateFile ?: return
         val existingKeys = readTemplateKeys(tpl)
         val defaultAddStub = resolvedContext?.arbEditorConfig?.addStubEntries == true
@@ -250,6 +266,7 @@ class ArbTablePanel(
     }
 
     private fun openEditPlaceholdersDialog() {
+        commitActiveCellEdit()
         val row = selectedRow() ?: return
         val tpl = templateFile ?: return
         val jsonFile = PsiManager.getInstance(project).findFile(tpl) as? JsonFile ?: return
@@ -290,6 +307,7 @@ class ArbTablePanel(
     }
 
     private fun openRenameKeyDialog() {
+        commitActiveCellEdit()
         val row = selectedRow() ?: return
         val tpl = templateFile
         val existingKeys = readTemplateKeys(tpl)
@@ -313,6 +331,7 @@ class ArbTablePanel(
     }
 
     private fun deleteSelectedKey() {
+        commitActiveCellEdit()
         val row = selectedRow() ?: return
         val confirm = Messages.showYesNoDialog(
             project,
@@ -367,6 +386,7 @@ class ArbTablePanel(
     }
 
     private fun exportCsv() {
+        commitActiveCellEdit()
         val descriptor = FileSaverDescriptor("Export ARB Translations to CSV", "Save translations as UTF-8 BOM CSV", "csv")
         val saveDialog = FileChooserFactory.getInstance().createSaveFileDialog(descriptor, project)
         val wrapper = saveDialog.save(resolvedContext?.arbDirectory, "translations.csv") ?: return
@@ -381,6 +401,7 @@ class ArbTablePanel(
     }
 
     private fun importCsv() {
+        commitActiveCellEdit()
         val descriptor = FileChooserDescriptorFactory.createSingleFileDescriptor("csv")
             .withTitle("Import ARB Translations from CSV")
         val selected = FileChooser.chooseFile(descriptor, project, resolvedContext?.arbDirectory) ?: return
@@ -421,6 +442,7 @@ class ArbTablePanel(
     }
 
     private fun syncMissingKeys() {
+        commitActiveCellEdit()
         val tpl = templateFile ?: return
         ArbFileWriter.syncMissingKeysFromTemplate(project, tpl, localeFiles)
         reload()

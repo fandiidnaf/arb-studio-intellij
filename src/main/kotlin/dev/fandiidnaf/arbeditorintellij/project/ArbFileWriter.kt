@@ -4,7 +4,9 @@ import com.intellij.json.psi.JsonElementGenerator
 import com.intellij.json.psi.JsonFile
 import com.intellij.json.psi.JsonObject
 import com.intellij.json.psi.JsonPsiUtil
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.command.WriteCommandAction
+import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.text.StringUtil
 import com.intellij.openapi.vfs.VfsUtil
@@ -37,6 +39,7 @@ object ArbFileWriter {
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, jsonFile)
+        saveFilesToDisk(project, listOf(jsonFile))
     }
 
     fun upsertDescription(project: Project, virtualFile: VirtualFile, key: String, newDescription: String) {
@@ -49,6 +52,7 @@ object ArbFileWriter {
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, jsonFile)
+        saveFilesToDisk(project, listOf(jsonFile))
     }
 
     fun upsertPlaceholdersMetadata(
@@ -74,6 +78,7 @@ object ArbFileWriter {
             CodeStyleManager.getInstance(project).reformat(rootObj)
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, jsonFile)
+        saveFilesToDisk(project, listOf(jsonFile))
     }
 
     fun addNewKey(
@@ -91,23 +96,31 @@ object ArbFileWriter {
         val psiFiles = targetFiles.mapNotNull { psiManager.findFile(it) as? JsonFile }
         if (psiFiles.isEmpty()) return
 
+        val modifiedFiles = linkedSetOf<JsonFile>()
         WriteCommandAction.runWriteCommandAction(project, "Add ARB Key '$key'", null, {
             val generator = JsonElementGenerator(project)
             for ((index, jsonFile) in psiFiles.withIndex()) {
                 val rootObj = ensureRootObject(project, jsonFile) ?: continue
+                var changed = false
                 if (rootObj.findProperty(key) == null) {
                     val prop = generator.createProperty(key, quoteJson(value))
                     JsonPsiUtil.addProperty(rootObj, prop, false)
+                    changed = true
                 }
                 if (index == 0 && (description.isNotBlank() || placeholders.isNotEmpty()) && rootObj.findProperty("@$key") == null) {
                     val editable = placeholders.map { EditablePlaceholder(it) }
                     val metaProp = generator.createProperty("@$key", buildFullMetadataJson(description, editable))
                     JsonPsiUtil.addProperty(rootObj, metaProp, false)
+                    changed = true
                 }
-                CodeStyleManager.getInstance(project).reformat(rootObj)
+                if (changed) {
+                    CodeStyleManager.getInstance(project).reformat(rootObj)
+                    modifiedFiles += jsonFile
+                }
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, *psiFiles.toTypedArray())
+        saveFilesToDisk(project, modifiedFiles)
     }
 
     fun renameKeyAcrossFiles(project: Project, files: List<VirtualFile>, oldKey: String, newKey: String): Boolean {
@@ -116,15 +129,27 @@ object ArbFileWriter {
         val jsonFiles = files.mapNotNull { psiManager.findFile(it) as? JsonFile }
         if (jsonFiles.isEmpty()) return false
 
+        val modifiedFiles = linkedSetOf<JsonFile>()
         WriteCommandAction.runWriteCommandAction(project, "Rename ARB Key '$oldKey' to '$newKey'", null, {
             for (jsonFile in jsonFiles) {
                 val rootObj = jsonFile.topLevelValue as? JsonObject ?: continue
-                rootObj.findProperty(oldKey)?.setName(newKey)
-                rootObj.findProperty("@$oldKey")?.setName("@$newKey")
-                CodeStyleManager.getInstance(project).reformat(rootObj)
+                var changed = false
+                rootObj.findProperty(oldKey)?.let {
+                    it.setName(newKey)
+                    changed = true
+                }
+                rootObj.findProperty("@$oldKey")?.let {
+                    it.setName("@$newKey")
+                    changed = true
+                }
+                if (changed) {
+                    CodeStyleManager.getInstance(project).reformat(rootObj)
+                    modifiedFiles += jsonFile
+                }
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, *jsonFiles.toTypedArray())
+        saveFilesToDisk(project, modifiedFiles)
         return true
     }
 
@@ -133,6 +158,7 @@ object ArbFileWriter {
         val jsonFiles = files.mapNotNull { psiManager.findFile(it) as? JsonFile }
         if (jsonFiles.isEmpty()) return
 
+        val modifiedFiles = linkedSetOf<JsonFile>()
         WriteCommandAction.runWriteCommandAction(project, "Delete ARB Key '$key'", null, {
             for (jsonFile in jsonFiles) {
                 val rootObj = jsonFile.topLevelValue as? JsonObject ?: continue
@@ -147,10 +173,12 @@ object ArbFileWriter {
                 }
                 if (changed) {
                     CodeStyleManager.getInstance(project).reformat(rootObj)
+                    modifiedFiles += jsonFile
                 }
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, *jsonFiles.toTypedArray())
+        saveFilesToDisk(project, modifiedFiles)
     }
 
     fun createLocaleFile(
@@ -286,6 +314,7 @@ object ArbFileWriter {
         if (touchedPsi.isEmpty()) return 0
 
         var updatedCells = 0
+        val modifiedFiles = linkedSetOf<JsonFile>()
         WriteCommandAction.runWriteCommandAction(project, "Import ARB Translations from CSV", null, {
             val generator = JsonElementGenerator(project)
             val modifiedRoots = linkedSetOf<JsonObject>()
@@ -297,6 +326,7 @@ object ArbFileWriter {
                         if (upsertDescriptionInRoot(generator, tplRoot, row.key, row.description)) {
                             modifiedRoots += tplRoot
                         }
+                        modifiedFiles += templateJson
                     }
                 }
 
@@ -307,6 +337,7 @@ object ArbFileWriter {
                     if (existingVal != text) {
                         upsertMessageInRoot(generator, rootObj, row.key, text)
                         modifiedRoots += rootObj
+                        modifiedFiles += targetJson
                         updatedCells++
                     }
                 }
@@ -317,6 +348,7 @@ object ArbFileWriter {
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, *touchedPsi.toTypedArray())
+        saveFilesToDisk(project, modifiedFiles)
         return updatedCells
     }
 
@@ -336,6 +368,7 @@ object ArbFileWriter {
         if (targetJsons.isEmpty()) return 0
 
         var addedCount = 0
+        val modifiedFiles = linkedSetOf<JsonFile>()
         WriteCommandAction.runWriteCommandAction(project, "Sync Missing ARB Keys", null, {
             val generator = JsonElementGenerator(project)
             for (targetJson in targetJsons) {
@@ -352,11 +385,34 @@ object ArbFileWriter {
                 }
                 if (changed) {
                     CodeStyleManager.getInstance(project).reformat(rootObj)
+                    modifiedFiles += targetJson
                 }
             }
             PsiDocumentManager.getInstance(project).commitAllDocuments()
         }, *targetJsons.toTypedArray())
+        saveFilesToDisk(project, modifiedFiles)
         return addedCount
+    }
+
+    private fun saveFilesToDisk(project: Project, files: Collection<JsonFile>) {
+        if (files.isEmpty()) return
+        val saveBlock = Runnable {
+            if (project.isDisposed) return@Runnable
+            val psiDocManager = PsiDocumentManager.getInstance(project)
+            val fileDocManager = FileDocumentManager.getInstance()
+            for (psiFile in files) {
+                val doc = psiDocManager.getDocument(psiFile) ?: continue
+                if (fileDocManager.isDocumentUnsaved(doc)) {
+                    fileDocManager.saveDocument(doc)
+                }
+            }
+        }
+        val app = ApplicationManager.getApplication()
+        if (app.isDispatchThread) {
+            saveBlock.run()
+        } else {
+            app.invokeAndWait(saveBlock)
+        }
     }
 
     /** Returns true if a structural property was added (requiring root reformat). */
