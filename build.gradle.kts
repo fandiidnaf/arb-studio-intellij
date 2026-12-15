@@ -3,12 +3,12 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.1.20"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 group = "dev.fandiidnaf.arbeditorintellij"
-version = "1.0.1"
+version = "1.0.2"
 
 repositories {
     maven("https://cache-redirector.jetbrains.com/maven-central")

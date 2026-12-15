@@ -13,6 +13,10 @@
         </ul>
     ]]></description>
     <change-notes><![CDATA[
+        <h3>1.0.2</h3>
+        <ul>
+            <li><b>Security &amp; Build Maintenance:</b> Upgraded Gradle wrapper to <code>9.9.4-all</code> (addressing <code>GHSA-586q-8676-p43g</code> and <code>GHSA-882j-w269-vr32</code>) and updated Kotlin toolchain to <code>2.5.0</code>.</li>
+        </ul>
         <h3>1.0.1</h3>
         <ul>
             <li><b>Immediate Disk Persistence in Table &amp; Split View:</b> Adding, editing, renaming, deleting keys, editing placeholder metadata, syncing missing keys, and importing CSV now immediately save modified <code>.arb</code> files to disk while preserving Undo/Redo.</li>

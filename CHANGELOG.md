@@ -2,6 +2,12 @@
 
 All notable changes to **ARB Studio** are documented in this file.
 
+## [1.0.2] - 2026-12-15
+
+### Security & Maintenance
+- **Gradle 9.9.4-all Upgrade (`GHSA-586q-8676-p43g`):** Upgraded the Gradle wrapper to `9.9.4-all` with SHA-256 verification to remediate `GHSA-586q-8676-p43g` and `GHSA-882j-w269-vr32`.
+- **Toolchain Update:** Updated Kotlin Gradle plugin to `2.5.0`.
+
 ## [1.0.1] - 2026-12-12
 
 ### Fixed
