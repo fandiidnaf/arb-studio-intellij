@@ -44,6 +44,8 @@ Project defaults can also be overridden under **Settings > Tools > ARB Studio**.
 
 ## Development
 
+Requires **JDK 25** (automatically resolved via Gradle toolchains); bytecode and API compatibility remain pinned to **Java 21** for IDE `2024.2+` support.
+
 ```bash
 ./gradlew test          # Run unit & platform tests
 ./gradlew verifyPlugin  # Check JetBrains Marketplace API compatibility
