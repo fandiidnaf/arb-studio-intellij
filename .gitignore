@@ -7,3 +7,4 @@ out/
 *.iml
 local.properties
 .DS_Store
+.agy-profile
