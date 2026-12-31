@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${LOOP_SKIP:-0}" = "1" ]; then
+  echo "[loop] skipped via LOOP_SKIP=1 (pre-push)"
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+exec bash "${REPO_ROOT}/scripts/loop/verify.sh" full
