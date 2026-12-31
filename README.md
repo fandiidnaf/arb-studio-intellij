@@ -52,6 +52,33 @@ Requires **JDK 25** (automatically resolved via Gradle toolchains); bytecode and
 ./gradlew buildPlugin   # Build build/distributions/arb-studio-intellij-1.0.2.zip
 ```
 
+### Verification & Git Hooks
+
+Git hooks do not activate automatically on `git clone`. Enable them once per clone (requires `bash` and `python3` — works on macOS, Linux, WSL, or Git Bash on Windows):
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Manual verification entrypoints (shared across humans, Git hooks, AI agents, and CI):
+
+```bash
+bash scripts/loop/verify.sh status  # Show tools, hooks, adapters, and overrides
+bash scripts/loop/verify.sh fast    # Dirty-checked compile + core tests + anti-gaming warn
+bash scripts/loop/verify.sh commit  # Pre-commit gate (anti-gaming + secret scan + full tests)
+bash scripts/loop/verify.sh full    # CI / pre-push gate (test + buildPlugin)
+```
+
+Separated override flags (each affects only its own guard; `LOOP_ALLOW_SUPPRESS` and `LOOP_ALLOW_TEST_REMOVAL` never bypass secret scanning):
+
+- `LOOP_SKIP=1` — temporarily bypass a hook for an emergency WIP step (CI still enforces)
+- `LOOP_ALLOW_SUPPRESS=1` — allow new `@Suppress` / `@SuppressWarnings` (Strict mode only)
+- `LOOP_ALLOW_TEST_REMOVAL=1` — allow `@Ignore` / `@Disabled` or net assertion deletions during deliberate test refactors
+- `LOOP_ALLOW_SECRET_FP=1` — last-resort loud override for a verified false-positive secret scan finding
+- `LOOP_VERBOSE=1` — show full uncompacted command output
+
+Keep personal AI-harness overrides in ignored local files (for example `.claude/settings.local.json`) rather than shared configs.
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](LICENSE).
